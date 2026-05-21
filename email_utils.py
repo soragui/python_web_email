@@ -207,12 +207,19 @@ def delete_emails(
 
 def get_folder_list(mail: imaplib.IMAP4_SSL) -> list[str]:
     """Get list of available IMAP folders."""
+    import re
+
     _, folders = mail.list()
     result = []
     for f in folders:
-        name = f.decode().split('"/"')[-1].strip().strip('"')
-        if name:
-            result.append(name)
+        decoded = f.decode(errors="replace") if isinstance(f, bytes) else str(f)
+        # IMAP LIST returns: (flags) "separator" "folder name"
+        # Extract the last double-quoted string
+        match = re.findall(r'"(.*?)"', decoded)
+        if match:
+            name = match[-1]
+            if name:
+                result.append(name)
     return sorted(result) if result else ["INBOX"]
 
 
