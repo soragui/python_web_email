@@ -14,6 +14,10 @@ from email_utils import (
 st.title("🤖 AI Summarize")
 st.markdown("Summarize emails with AI. Single email, thread, or daily/weekly digest.")
 
+if not st.session_state.get("connected"):
+    st.warning("👈 Connect to your email account first (see sidebar on the main page).")
+    st.stop()
+
 mail = st.session_state.email_client
 
 # --- Controls ---

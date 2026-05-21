@@ -16,6 +16,10 @@ import db
 st.title("📊 Inbox Statistics")
 st.markdown("Email volume, senders, and patterns in your inbox.")
 
+if not st.session_state.get("connected"):
+    st.warning("👈 Connect to your email account first (see sidebar on the main page).")
+    st.stop()
+
 mail = st.session_state.email_client
 
 folder = st.selectbox("Folder", get_folder_list(mail), key="stats_folder")

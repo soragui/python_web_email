@@ -16,6 +16,10 @@ import db
 st.title("🗑️ Delete Emails")
 st.markdown("Delete emails in a date range or by sender. Dry-run is **on by default**.")
 
+if not st.session_state.get("connected"):
+    st.warning("👈 Connect to your email account first (see sidebar on the main page).")
+    st.stop()
+
 mail = st.session_state.email_client
 provider = st.session_state.provider
 
