@@ -1,0 +1,12 @@
+[default]
+# Connection defaults (non-sensitive only)
+imap_server = "mail.nativeng.org"
+imap_port = 993
+imap_email = "soragui@nativeng.org"
+
+# IMAP provider: auto, gmail, outlook, generic
+imap_provider = "auto"
+
+# AI provider (Summarize page)
+ai_model = "gpt-4o-mini"
+ai_api_base = "https://api.openai.com/v1"
